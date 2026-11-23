@@ -217,9 +217,11 @@ function setValue(tag) {
 
 		<img src="/assets/svg/patreon.svg" class="iconCard"><div class="cardTitle">Support on Patreon</div>
 			<div class="cardText">
-				Get <b>1.5x your pledge</b> each month in credits to claim <b>Source</b> keys (30% off compared to just buying individually) <br><br> <b>All the packs in one file</b> and exclusive models made <b>just for you</b>.
-				</div>
+				Get <b>1.5x what you pay</b> each month in Credits to claim <b>Source</b> keys. <br> <i>(<b>30% off</b> compared to just buying individually)</i>.
+				<br><br>
 
+				</div>
+				<i style="font-size: 14px;line-height: 1.5em;margin-bottom:5px;">(Use your credits on the Discord server)</i>
 				<button class="cardButton" onclick="window.open('https://www.patreon.com/quaternius','_blank');">Support <img src="/assets/svg/arrow-right-grey.svg" class="icon"></button>
 
 	</div>
@@ -238,8 +240,10 @@ function setValue(tag) {
 		<img src="/assets/svg/download-solid.svg" class="iconCard"><div class="cardTitle">Just give me the Download</div>
 
 
-	 <button class="cardButton" id="buy_button" data-lity-close>Download here  <img src="/assets/svg/download-dark.svg" class="iconBig"></button>
-	 <button class="cardButton" onclick="window.open('https://quaternius.itch.io/fantasy-props-megakit','_blank');">Download on Itch.io  <img src="/assets/svg/download-dark.svg" class="iconBig"></button>
+	<div class="cardText">
+	Choose a free or paid version.
+	</div>
+	 <button class="cardButton" id="buy_button" data-lity-close>Download <img src="/assets/svg/download-dark.svg" class="iconBig"></button>
 
 
 
@@ -345,9 +349,8 @@ function setValue(tag) {
 		</div>
 
 		<div class="pricesText">
-		• 60-70% of my pack is <b>completely free</b>.<br>
-		• Available in <b>OBJ, FBX and glTF formats</b>.<br>
-		• Free to use in <b>personal, educational and commercial</b> projects.
+		• A portion of the kit is <b>completely free</b>.<br>
+		• Free to use in <b>personal, educational, and commercial</b> projects.
 
 	</div>
 
@@ -357,9 +360,7 @@ function setValue(tag) {
 			<img src ="/assets/images/site/Pro_Price.png" class ="pricesPriceImg"/>
 			</div>
 		<div class="pricesText">
-			• An <b>extra 30-40%</b> of a pack in the same formats.<br>
-			• More variety and <b>exclusive models</b>. All still free to use in
-			personal, educational and commercial projects.
+			• The <b>full kit</b> but without any engine implementation or source files.
 
 			</div>
 
@@ -374,14 +375,16 @@ function setValue(tag) {
 
 		</div>
 		<div class="pricesText">
-			• <b>All 100% of the models</b> and <b>implemented</b>, including
-			custom shaders, into <b>Unreal Engine, Unity</b> (URP) and <b>Godot</b>.<br>
-			• <b>.BLEND</b> source files with all the models. <br>
+			
+				• <b>All of the kit's content,</b> fully <b>implemented</b> in <b>Unreal Engine, Unity</b> (URP) and <b>Godot</b>, including <b>custom shaders</b>.<br>
+				• <b>.BLEND</b> source files of all the models. <br>
 
-<div class="engineText">
-			<b>Versions used for the engine projects</b> (anything above these work)<br>
-				Godot_v4.3 | Unity (URP) 2022.3.4 | Unreal Engine 4.27.2
-			</div>
+
+				<div class="engineText">
+				<b>Versions used for the engine projects</b> (anything above these work)<br>
+					Godot_v4.3 | Unity (URP) 2022.3.4 | Unreal Engine 4.27.2
+				</div>
+			
 </div>
 
 
@@ -402,7 +405,10 @@ function setValue(tag) {
 
 		
 			<a href="/assets/images/fullres/fantasypropsmegakit/standard.jpg" data-lightbox="image-1"><img class="sourceprostandard" src="/assets/images/fullres/fantasypropsmegakit/standard.jpg" alt="" /></a>
+
+			
 			<a href="/assets/images/fullres/fantasypropsmegakit/pro.jpg" data-lightbox="image-1"><img class="sourceprostandard" src="/assets/images/fullres/fantasypropsmegakit/pro.jpg" alt="" /></a>
+			
 			<a href="/assets/images/fullres/fantasypropsmegakit/source.jpg" data-lightbox="image-1"><img class="sourceprostandard" src="/assets/images/fullres/fantasypropsmegakit/source.jpg" alt="" /></a>
 
 		
@@ -413,16 +419,17 @@ function setValue(tag) {
 
 		<a href="#inline" class="btnDownload download" id="button1" data-lity>Download  <img src="/assets/svg/download.svg" class="iconBig"></a>
 
+
 		<!-- Displayed when hasDonated is true -->
 		
 		<button class="btnDownload download" id="button3">Download <img src="/assets/svg/download.svg" class="iconBig"></button>
-		<button class="btnDownload download" id="button2" onclick="window.open('https://quaternius.itch.io/fantasy-props-megakit','_blank');">Download on Itch.io <img src="/assets/svg/download.svg" class="iconBig"></button>
+
+		
+		
+		<button class="btnDownload download patreonbutton" style="font-size:17px;padding:5px" onclick="window.open('https://quaternius.itch.io/fantasy-props-megakit','_blank');">View on <img src="/assets/svg/itchio.svg" style="width:80px !important" class="iconBig"></button>
 		
 
-
-
-
-<a href="#patron-discount" class="btnDownload download patreonbutton" data-lity>Member Rewards <img src="/assets/svg/download.svg" class="iconBig"></a>
+		<a href="#patron-discount" class="btnDownload download patreonbutton" style="font-size:17px;padding:5px" data-lity>Member Discounts </a>
 
 
 
@@ -438,33 +445,16 @@ function setValue(tag) {
 <script>
 
 	document.addEventListener('DOMContentLoaded', function() {
-       // Check if the checkbox state is stored in localStorage
-       const isChecked = localStorage.getItem('checkboxState') === 'true';
+	    const isChecked = localStorage.getItem('checkboxState') === 'true';
 
-       // Set the checkbox state based on the localStorage value
-       //document.getElementById('myCheckbox').checked = isChecked;
+	    const button1 = document.getElementById('button1');
+	    const button2 = document.getElementById('button2');
+	    const button3 = document.getElementById('button3');
 
-
-
-       // Show/hide the buttons based on the checkbox state
-       const button1 = document.getElementById('button1');
-       const button2 = document.getElementById('button2');
-
-       button1.style.display = isChecked ? 'none' : 'inline-block';
-       button2.style.display = isChecked ? 'inline-block' : 'none';
-			 button3.style.display = isChecked ? 'inline-block' : 'none';
-       // Add a change event listener to the checkbox
-      // document.getElementById('myCheckbox').addEventListener('change', function() {
-         // Update the localStorage with the checkbox state
-        // localStorage.setItem('checkboxState', this.checked);
-
-         // Show/hide the message based on the checkbox state
-
-         // Show/hide the buttons based on the checkbox state
-        // button1.style.display = this.checked ? 'block' : 'none';
-        // button2.style.display = this.checked ? 'none' : 'block';
-       //});
-     });
+	    if (button1) button1.style.display = isChecked ? 'none' : 'inline-block';
+	    if (button2) button2.style.display = isChecked ? 'inline-block' : 'none';
+	    if (button3) button3.style.display = isChecked ? 'inline-block' : 'none';
+	});
 
   document.getElementById('download').addEventListener('click', function() {
     this.blur();
